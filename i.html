@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSFood - Pakecho Restaurant</title>
+    <link rel="stylesheet" href="s.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>POSFood</span>
+            </div>
+            <nav>
+                <div class="nav-item active"><i class="fas fa-home"></i> <span>Home</span></div>
+                <div class="nav-item"><i class="fas fa-list"></i> <span>Menu</span></div>
+                <div class="nav-item"><i class="fas fa-clock"></i> <span>History</span></div>
+                <div class="nav-item"><i class="fas fa-percentage"></i> <span>Promos</span></div>
+                <div class="nav-item"><i class="fas fa-cog"></i> <span>Settings</span></div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-info">
+                    <h1>Pakecho Restaurant</h1>
+                    <p>Augustus 21, 2022</p>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search menu here...">
+                </div>
+            </header>
+
+            <div class="categories">
+                <button class="cat-btn active"><i class="fas fa-hamburger"></i> Burger</button>
+                <button class="cat-btn"><i class="fas fa-bowl-rice"></i> Noodles</button>
+                <button class="cat-btn"><i class="fas fa-glass-whiskey"></i> Drinks</button>
+                <button class="cat-btn"><i class="fas fa-ice-cream"></i> Desserts</button>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                </div>
+        </main>
+
+        <section class="order-sidebar">
+            <div class="order-header">
+                <h2>Order <span>Table </span></h2>
+                <button class="add-on-btn"><i class="fas fa-plus"></i> Add-On</button>
+            </div>
+
+            <div class="cart-items" id="cart-items">
+                </div>
+
+            <div class="order-footer">
+                <div class="total-row">
+                    <span>Sub Total</span>
+                    <span id="sub-total">$0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Tax (10%)</span>
+                    <span id="tax-amount">$0.00</span>
+                </div>
+                <hr>
+                <div class="total-row grand-total">
+                    <span>Total</span>
+                    <span id="total-price">$0.00</span>
+                </div>
+                <button class="print-btn" onclick="openOrderModal()">
+                    <i class="fas fa-print"></i> Print bills
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <h3>Buyurtmani rasmiylashtirish</h3>
+            <input type="text" id="userName" placeholder="Ismingizni kiriting">
+            <input type="text" id="userPhone" placeholder="Telefon raqamingiz">
+            <div class="modal-btns">
+                <button onclick="submitOrder()" class="confirm-btn">Yuborish</button>
+                <button onclick="closeModal()" class="cancel-btn">Bekor qilish</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content success">
+            <i class="fas fa-check-circle"></i>
+            <h3>Buyurtmangiz qabul qilindi!</h3>
+            <button onclick="closeSuccess()">Yopish</button>
+        </div>
+    </div>
+
+    <script src="s.js"></script>
+</body>
+</html>
